@@ -1,0 +1,12 @@
+﻿@model Demo1.Models.Product
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Create Product</h2>
+
+    <form asp-action="CreateProduct" method="post">
+        @Html.Partial("_ProductFormPartial", Model)
+    </form>
+</div>

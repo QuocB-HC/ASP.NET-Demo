@@ -1,0 +1,18 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<div class="product_list_container" style="padding: 10px 0 10px 10px;" >
+    @foreach (Product product in Model)
+    {
+        <div class="product_box">
+            <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id"><img src="~/@product.Image" alt="@product.Name" /></a>
+            <h3>@product.Name</h3>
+            <p class="product_price">$ @product.Price</p>
+            <a class="add_to_card" asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id">Add to Cart</a>
+            <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id" class="detail">Detail</a>
+        </div>
+    }
+</div>

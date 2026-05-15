@@ -1,0 +1,121 @@
+﻿@model Demo1.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div style="padding: 10px 0 10px 10px">
+    <h1>New Products</h1>
+
+    <div class="product_list_container">
+        @foreach (var product in Model.LatestProducts)
+        {
+            <div class="product_box">
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id">
+                    <img src="~/@product.Image" alt="@product.Name" />
+                </a>
+                <h3>@product.Name</h3>
+                @if (product.Discount == 0)
+                {
+                    <p class="product_price">$ @product.Price</p>
+                }
+                else
+                {
+                    <p class="product_price">
+                        <span style="color:red;">Sale: -@product.Discount %</span><br />
+                        <s>$ @product.Price</s>
+                        $ @(product.Price * (1 - product.Discount / 100.0))
+                    </p>
+                }
+                <a class="add_to_card" asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id">Add to Cart</a>
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id" class="detail">Detail</a>
+            </div>
+        }
+    </div>
+
+    <h1>Discounted Products</h1>
+
+    <div class="product_list_container">
+        @foreach (var product in Model.DiscountedProducts)
+        {
+            <div class="product_box">
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id">
+                    <img src="~/@product.Image" alt="@product.Name" />
+                </a>
+                <h3>@product.Name</h3>
+                <p class="product_price">
+                    <span style="color:red;">Sale: -@product.Discount %</span><br />
+                    <s>$ @product.Price</s>
+                    $ @(product.Price * (1 - product.Discount / 100.0))
+                </p>
+                <a class="add_to_card" asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id">Add to Cart</a>
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id" class="detail">Detail</a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Banner {
+    <div class="panel">
+
+        <div class="details_wrapper">
+
+            <div class="details">
+
+                <div class="detail">
+                    <h2><a href="#">Station Shop</a></h2>
+                    <p>
+                        Station Shop is free website template by templatemo for ecommerce websites or online
+                        stores. Sed aliquam arcu. Donec urna massa, cursus et mattis at, mattis quis lectus.
+                    </p>
+                    <a href="#" title="Read more" class="more">Read more</a>
+                </div><!-- /detail -->
+
+                <div class="detail">
+                    <h2><a href="#">Fusce hendrerit</a></h2>
+                    <p>
+                        Duis dignissim tincidunt turpis eget pellentesque. Nulla consectetur accumsan facilisis.
+                        Suspendisse et est lectus, at consectetur sem.
+                    </p>
+                    <a href="#" title="Read more" class="more">Read more</a>
+                </div><!-- /detail -->
+
+                <div class="detail">
+                    <h2><a href="#">Aenean massa cum</a></h2>
+                    <p>
+                        Sed vel interdum sapien. Aliquam consequat, diam sit amet iaculis ultrices, diam erat
+                        faucibus dolor, quis auctor metus libero vel mi.
+                    </p>
+                    <a href="#" title="Read more" class="more">Read more</a>
+                </div><!-- /detail -->
+
+            </div><!-- /details -->
+
+        </div><!-- /details_wrapper -->
+
+        <div class="paging">
+            <div id="numbers"></div>
+            <a href="javascript:void(0);" class="previous" title="Previous">Previous</a>
+            <a href="javascript:void(0);" class="next" title="Next">Next</a>
+        </div><!-- /paging -->
+
+        <a href="javascript:void(0);" class="play" title="Turn on autoplay">Play</a>
+        <a href="javascript:void(0);" class="pause" title="Turn off autoplay">Pause</a>
+
+    </div><!-- /panel -->
+
+    <div class="backgrounds">
+
+        <div class="item item_1">
+            <img src="~/assets/images/slider/02.jpg" alt="Slider 01" />
+        </div><!-- /item -->
+
+        <div class="item item_2">
+            <img src="~/assets/images/slider/03.jpg" alt="Slider 02" />
+        </div><!-- /item -->
+
+        <div class="item item_3">
+            <img src="~/assets/images/slider/01.jpg" alt="Slider 03" />
+        </div><!-- /item -->
+
+    </div><!-- /backgrounds -->
+}

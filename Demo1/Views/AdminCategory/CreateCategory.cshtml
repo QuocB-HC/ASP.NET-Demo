@@ -1,0 +1,12 @@
+﻿@model Demo1.Models.Category
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Create Category</h2>
+
+    <form asp-action="CreateCategory" method="post">
+        @Html.Partial("_CategoryFormPartial", Model)
+    </form>
+</div>

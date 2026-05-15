@@ -1,0 +1,28 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Demo1.AppData
+
+@inject UserManager<AppUser> UserManager
+@inject SignInManager<AppUser> SignInManager
+
+<div class="auth-container">
+@if (SignInManager.IsSignedIn(User))
+{
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px">
+        <a id="manage" class="nav-link text-light" asp-area="" asp-controller="user" asp-action="index" title="Manage">@UserManager.GetUserName(User)</a>
+            <div class="auth-container-item">
+                <form id="logoutForm" class="form-inline" asp-area="" asp-action="Logout" asp-controller="User" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    <button id="logout" type="submit" style="border: none; background-color: rgba(0, 0, 0, 0); color: gray">Logout</button>
+                </form>
+            </div>
+    </div>
+}
+else
+{
+    <div class="auth-container-item">
+            <a class="nav-link text-light" id="register" asp-controller="user" asp-action="register" asp-route-returnUrl="/">Register</a> | 
+    </div>
+    <div class="auth-container-item">
+            <a class="nav-link text-light" id="login" asp-controller="user" asp-action="login" asp-route-returnUrl="/">Login</a>
+    </div>
+}
+</div>

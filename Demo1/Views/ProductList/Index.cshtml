@@ -1,0 +1,21 @@
+﻿@{
+	ViewData["Title"] = "Product List With Category";
+}
+@model (Demo1.Models.Category, List<Demo1.Models.Product>)
+
+<div style="padding: 20px;">
+    <h1>@Model.Item1.Name</h1>
+
+    <div class="product_list_container">
+        @foreach (var product in Model.Item2)
+        {
+            <div class="product_box">
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id"><img src="~/@product.Image" alt="@product.Name" /></a>
+                <h3>@product.Name</h3>
+                <p class="product_price">$ @product.Price</p>
+                <a asp-controller="Cart" asp-action="Add" asp-route-id="@product.Id" class="add_to_card">Add to Cart</a>
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id" class="detail">Detail</a>
+            </div>
+        }
+    </div>
+</div>

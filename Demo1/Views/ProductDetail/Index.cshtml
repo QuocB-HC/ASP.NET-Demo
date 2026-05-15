@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Product Detail Page";
+}
+@model Demo1.Models.Product
+
+<div style="padding: 10px;">
+    <h1>Etiam In Tellus</h1>
+    <div class="content_half float_l">
+        <a rel="lightbox[portfolio]" href="~/@Model.Image">
+            <img src="~/@Model.Image"
+                 alt="@Model.Name" class="product_detail_image" />
+        </a>
+    </div>
+    <div class="content_half float_r">
+        <table>
+            <tr>
+                <td height="30" width="160">Price:</td>
+                <td>
+                    @if (Model.Discount == 0)
+                    {
+                        <span class="product_price">$ @Model.Price</span>
+                    }
+                    else
+                    {
+                        <span class="product_price">
+                            <s>$ @Model.Price</s>
+                            $ @(Model.Price * (1 - Model.Discount / 100.0))
+                        </span>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <td height="30">Availability:</td>
+                <td>
+                    @if (Model.IsAvailability == true)
+                    {
+                        <p>In Stock</p>
+                    }
+                    else
+                    {
+                        <p>Sold Out</p>
+                    }
+                </td>
+
+            </tr>
+            <tr>
+                <td height="30">Model:</td>
+                <td>@Model.Name</td>
+            </tr>
+            <tr>
+                <td height="30">Manufacturer:</td>
+                <td>@Model.Manufacturer</td>
+            </tr>
+            <tr>
+                <td height="30">Quantity</td>
+                @* <td><input type="text" value="1" style="width: 20px; text-align: right" /></td> *@
+                <td>@Model.Quanlity</td>
+            </tr>
+        </table>
+        <div class="cleaner h20"></div>
+        <a asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id" class="add_to_card">Add to Cart</a>
+    </div>
+    <div class="cleaner h30"></div>
+
+    <h5>Product Description</h5>
+    <p>@Model.Description</p>
+
+    <div class="cleaner h50"></div>
+
+    <h4>Etiam In Tellus</h4>
+
+    <div class="product_list_container">
+        @foreach (var product in (List<Demo1.Models.Product>)ViewBag.RandomProducts)
+        {
+            <div class="product_box">
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id"><img src="~/@product.Image" alt="@product.Name" /></a>
+                <h3>@product.Name</h3>
+                @if (product.Discount == 0)
+                {
+                    <p class="product_price">$ @product.Price</p>
+                }
+                else
+                {
+                    <p class="product_price">
+                        <span style="color:red;">Sale: -@product.Discount %</span><br />
+                        <s>$ @product.Price</s>
+                        $ @(product.Price * (1 - product.Discount / 100.0))
+                    </p>
+                }
+                <a asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id" class="add_to_card">Add to Cart</a>
+                <a asp-controller="ProductDetail" asp-action="Index" asp-route-id="@product.Id" class="detail">Detail</a>
+            </div>
+        }
+    </div>
+
+</div>

@@ -1,0 +1,13 @@
+﻿@model Demo1.Models.Product
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Edit Product</h2>
+
+    <form asp-action="EditProduct" method="post">
+        <input type="hidden" asp-for="Id" />
+        @Html.Partial("_ProductFormPartial", Model)
+    </form>
+</div>

@@ -1,0 +1,60 @@
+# ========================
+# ASP.NET / .NET
+# ========================
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ========================
+# Visual Studio
+# ========================
+.vs/
+*.rsuser
+*.vspx
+*.sap
+
+# ========================
+# NuGet
+# ========================
+*.nupkg
+**/packages/
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ========================
+# Environment / Secrets
+# ========================
+.env
+.env.*
+appsettings.Development.json
+appsettings.Production.json
+
+# ========================
+# Build Output
+# ========================
+[Dd]ebug/
+[Rr]elease/
+[Dd]ebugPublic/
+[Rr]eleases/
+x64/
+x86/
+publish/
+
+# ========================
+# OS
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# IDE
+# ========================
+.idea/
+.vscode/
+*.swp

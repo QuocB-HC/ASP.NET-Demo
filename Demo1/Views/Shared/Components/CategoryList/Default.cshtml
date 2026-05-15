@@ -1,0 +1,6 @@
+﻿@model List<Demo1.Models.Category>
+
+@foreach (Category category in Model)
+{
+    <li><a asp-controller="ProductList" asp-action="Index" asp-route-id="@category.Id">@category.Name</a></li>
+}
